@@ -46,6 +46,11 @@ iframe{flex:1;border:0;width:100%;min-height:70vh;background:#525659}
 .panel .btn{margin-top:12px;width:100%}
 .msg{font-size:14px;margin-top:8px;min-height:1.2em}
 .confirm{display:none;gap:8px;align-items:center;font-size:14px}
+footer{margin-top:24px;background:#1B2A6B;color:#fff;text-align:center;padding:22px 24px calc(22px + env(safe-area-inset-bottom,0px));border-top:4px solid #F2B630}
+footer .th{font-size:17px;font-weight:700;margin:0}
+footer .en{font-size:15px;margin:2px 0 10px;opacity:.9}
+footer a{color:#F5C55A}
+footer small{display:block;opacity:.75;font-size:13px}
 .who{font-size:14px;color:var(--muted);margin-top:8px}.who button{margin-top:6px}
 </style>
 </head>
@@ -88,6 +93,12 @@ iframe{flex:1;border:0;width:100%;min-height:70vh;background:#525659}
 <iframe id="viewer" title="PDF viewer" hidden></iframe>
 </section>
 </main>
+<footer>
+<p class="th">สำนักหอสมุดและทรัพยากรสารสนเทศ มหาวิทยาลัยสยาม</p>
+<p class="en">Library &amp; Academic Resource Center, Siam University</p>
+<small><a href="https://e-library.siam.edu/" target="_blank" rel="noopener">e-library.siam.edu</a></small>
+<small>© <span id="yr"></span> Library Talk | สำนักหอสมุดฯ ชวนคุย</small>
+</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
@@ -149,6 +160,7 @@ $('rYes').onclick=async()=>{const it=current;
   await sb.storage.from(BUCKET).remove([it.file_path]);
   current=null;$('bar').hidden=true;$('viewer').hidden=true;$('viewer').src='about:blank';$('welcome').hidden=false;
   history.replaceState(null,'',location.pathname);load();};
+document.getElementById('yr').textContent=new Date().getFullYear();
 load();
 </script>
 </body>
