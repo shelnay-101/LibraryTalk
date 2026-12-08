@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Library Talk | สำนักหอสมุดฯ ชวนคุย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B2A6B;--teal:#0E8F84;--gold:#F2B630;--bg:#F5F8FB;--surface:#fff;--ink:#1A2233;--muted:#5B6578;--line:#DCE3EC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#9DB0F5;--teal:#4FD1C2;--gold:#F5C55A;--bg:#0F1524;--surface:#18203A;--ink:#E7ECF5;--muted:#9AA6BD;--line:#2A3556;color-scheme:dark}}
+:root[data-theme="dark"]{--navy:#9DB0F5;--teal:#4FD1C2;--gold:#F5C55A;--bg:#0F1524;--surface:#18203A;--ink:#E7ECF5;--muted:#9AA6BD;--line:#2A3556;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Anuphan,"Noto Sans Thai",Tahoma,sans-serif}
+header{padding:28px 24px 20px;border-bottom:4px solid var(--gold);background:var(--surface)}
+.brand{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;color:var(--navy);letter-spacing:-.02em}
+h1 span{color:var(--teal)}
+.tag{color:var(--muted);font-size:15px}
+.tag a{color:var(--teal)}
+main{max-width:1200px;margin:0 auto;padding:20px 24px;display:grid;grid-template-columns:300px 1fr;gap:20px;min-height:calc(100% - 140px)}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+aside h2,.panel h2{font-size:17px;margin:0 0 10px;color:var(--navy)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.list button{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:4px solid transparent;border-radius:6px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.list button[aria-current="true"]{border-left-color:var(--gold);background:color-mix(in srgb,var(--teal) 8%,var(--surface))}
+.list small{display:block;color:var(--muted)}
+.empty{color:var(--muted);font-size:15px}
+.reader{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:70vh;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar h3{margin:0;font-size:18px}
+.bar .acts{display:flex;gap:8px}
+iframe{flex:1;border:0;width:100%;min-height:70vh;background:#525659}
+.welcome{flex:1;display:grid;place-items:center;padding:32px;text-align:center;color:var(--muted)}
+.welcome q{display:block;font-size:20px;color:var(--navy);margin-bottom:8px}
+.btn{font:inherit;font-size:15px;border-radius:6px;padding:7px 14px;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.danger{border-color:#C0392B;background:transparent;color:#C0392B}
+.btn:focus-visible,.list button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel summary{cursor:pointer;font-weight:700;color:var(--teal);padding:2px 0}
+.panel summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.panel[open] summary{margin-bottom:4px}
+.panel{margin-top:20px;padding:10px 16px;border:1px dashed var(--teal);border-radius:10px;background:var(--surface)}
+.panel label{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+.panel input{width:100%;font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.panel .btn{margin-top:12px;width:100%}
+.msg{font-size:14px;margin-top:8px;min-height:1.2em}
+.confirm{display:none;gap:8px;align-items:center;font-size:14px}
+.who{font-size:14px;color:var(--muted);margin-top:8px}.who button{margin-top:6px}
+</style>
+</head>
+<body>
+<header><div class="brand">
+<h1>Library<span>Talk</span></h1>
+<div class="tag">สำนักหอสมุดฯ ชวนคุย · คิดไปด้วยกัน ก้าวไปด้วยกัน · <a href="https://e-library.siam.edu/" target="_blank" rel="noopener">e-library.siam.edu</a></div>
+</div></header>
+<main>
+<aside>
+<h2>ฉบับทั้งหมด</h2>
+<ul class="list" id="list"><li class="empty">กำลังโหลดรายการ…</li></ul>
+<details class="panel" id="panel">
+<summary>สำหรับเจ้าหน้าที่</summary>
+<div id="loginBox">
+<label for="lEmail">อีเมล</label><input id="lEmail" type="email" autocomplete="username">
+<label for="lPass">รหัสผ่าน</label><input id="lPass" type="password" autocomplete="current-password">
+<button class="btn" id="lGo">เข้าสู่ระบบ</button>
+</div>
+<div id="upBox" hidden>
+<label for="fTitle">ชื่อเรื่อง</label><input id="fTitle" placeholder="เช่น เปิดตัวคอลัมน์ Library Talk">
+<label for="fIssue">ฉบับที่</label><input id="fIssue" placeholder="เช่น ฉบับที่ 1/2569">
+<label for="fFile">ไฟล์ PDF</label><input id="fFile" type="file" accept="application/pdf">
+<button class="btn" id="fSave">อัปโหลดฉบับนี้</button>
+<div class="who"><span id="whoName"></span><br><button class="btn ghost" id="lOut">ออกจากระบบ</button></div>
+</div>
+<div class="msg" id="fMsg" role="status"></div>
+</details>
+</aside>
+<section class="reader">
+<div class="bar" id="bar" hidden>
+<h3 id="rTitle"></h3>
+<div class="acts">
+<a class="btn ghost" id="rOpen" target="_blank" rel="noopener">เปิดในแท็บใหม่</a>
+<button class="btn danger" id="rDel" hidden>ลบ</button>
+<span class="confirm" id="rConfirm">ลบฉบับนี้? <button class="btn danger" id="rYes">ลบเลย</button><button class="btn ghost" id="rNo">ยกเลิก</button></span>
+</div>
+</div>
+<div class="welcome" id="welcome"><div><q>หนังสือเป็นสิ่งสำคัญ เป็นคล้าย ๆ ธนาคารความรู้</q>เลือกฉบับจากรายการเพื่ออ่าน</div></div>
+<iframe id="viewer" title="PDF viewer" hidden></iframe>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const BUCKET='issues';
+let items=[],current=null,canEdit=false;
+const msg=t=>$('fMsg').textContent=t;
+const pdfUrl=p=>sb.storage.from(BUCKET).getPublicUrl(p).data.publicUrl;
+
+function render(){
+  const ul=$('list');ul.innerHTML='';
+  if(!items.length){const li=document.createElement('li');li.className='empty';li.textContent='ยังไม่มีฉบับที่เผยแพร่';ul.append(li);return}
+  items.forEach(it=>{const li=document.createElement('li'),b=document.createElement('button');
+    b.textContent=it.title;const s=document.createElement('small');s.textContent=it.issue||'';b.append(s);
+    b.setAttribute('aria-current',current&&current.id===it.id?'true':'false');b.onclick=()=>openItem(it);li.append(b);ul.append(li)});
+}
+function openItem(it){
+  current=it;const url=pdfUrl(it.file_path);
+  $('rTitle').textContent=(it.issue?it.issue+' · ':'')+it.title;
+  $('rOpen').href=url;$('viewer').src=url;
+  $('bar').hidden=false;$('viewer').hidden=false;$('welcome').hidden=true;
+  $('rDel').hidden=!canEdit;$('rConfirm').style.display='none';
+  history.replaceState(null,'','#'+it.id);render();
+}
+async function load(){
+  const {data,error}=await sb.from('issues').select('*').order('created_at',{ascending:false});
+  if(error){$('list').textContent='โหลดรายการไม่ได้: '+error.message;return}
+  items=data;const want=location.hash.slice(1),it=items.find(x=>x.id===want);
+  if(it&&!current)openItem(it);else render();
+}
+function setUser(session){
+  canEdit=!!session;$('loginBox').hidden=canEdit;$('upBox').hidden=!canEdit;
+  $('whoName').textContent=canEdit?'เข้าสู่ระบบเป็น '+session.user.email:'';
+  if(current)$('rDel').hidden=!canEdit;
+}
+$('lGo').onclick=async()=>{msg('กำลังเข้าสู่ระบบ…');
+  const {error}=await sb.auth.signInWithPassword({email:$('lEmail').value.trim(),password:$('lPass').value});
+  msg(error?'เข้าสู่ระบบไม่สำเร็จ: ตรวจสอบอีเมลและรหัสผ่าน':'');$('lPass').value='';};
+$('lOut').onclick=()=>sb.auth.signOut();
+sb.auth.onAuthStateChange((_e,session)=>setUser(session));
+$('fSave').onclick=async()=>{
+  const f=$('fFile').files[0],title=$('fTitle').value.trim(),issue=$('fIssue').value.trim();
+  if(!title)return msg('กรุณาใส่ชื่อเรื่อง');
+  if(!f||f.type!=='application/pdf')return msg('กรุณาเลือกไฟล์ PDF');
+  $('fSave').disabled=true;msg('กำลังอัปโหลด…');
+  const path=Date.now()+'.pdf';
+  let r=await sb.storage.from(BUCKET).upload(path,f,{contentType:'application/pdf'});
+  if(!r.error)r=await sb.from('issues').insert({title,issue,file_path:path});
+  if(r.error)msg('อัปโหลดไม่สำเร็จ: '+r.error.message);
+  else{$('fTitle').value='';$('fIssue').value='';$('fFile').value='';msg('อัปโหลดแล้ว');await load();}
+  $('fSave').disabled=false;
+};
+$('rDel').onclick=()=>{$('rDel').hidden=true;$('rConfirm').style.display='flex'};
+$('rNo').onclick=()=>{$('rDel').hidden=false;$('rConfirm').style.display='none'};
+$('rYes').onclick=async()=>{const it=current;
+  const {error}=await sb.from('issues').delete().eq('id',it.id);
+  if(error){msg('ลบไม่สำเร็จ: '+error.message);return}
+  await sb.storage.from(BUCKET).remove([it.file_path]);
+  current=null;$('bar').hidden=true;$('viewer').hidden=true;$('viewer').src='about:blank';$('welcome').hidden=false;
+  history.replaceState(null,'',location.pathname);load();};
+load();
+</script>
+</body>
+</html>
